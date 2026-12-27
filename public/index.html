@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Twiggy Genie · The Freedom to Feast</title><link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/theme.css"></head>
+<body>
+<header><div class="header-inner"><a class="brand" href="/"><img src="/twiggy-logo.png" alt="Twiggy"><span class="brand-tag">GENIE</span></a><nav><button class="nav active" id="genieNav">Genie</button><button class="nav" id="exploreNav">Explore</button><button class="nav" id="ordersNav">Orders</button></nav><button class="profile-btn" id="profileNav"><span class="avatar">T</span><span id="cityLabel">Profile</span><span>⌄</span></button></div></header>
+<main>
+ <section class="hero"><div class="hero-copy"><div class="eyebrow"><span class="pulse"></span> TWIGGY FOOD CONCIERGE</div><h1>The Freedom to Feast.</h1><p>What are you craving? Tell Genie and discover a meal made for your taste.</p></div>
+ <svg class="hero-art" viewBox="0 0 300 200" aria-hidden="true"><defs><linearGradient id="b" x2=".8" y2="1"><stop stop-color="#fff0c3"/><stop offset="1" stop-color="#e6ad59"/></linearGradient></defs>
+ <ellipse cx="150" cy="176" rx="102" ry="12" fill="#102c27" opacity=".5"/>
+ <path d="M44 91 Q53 164 150 177 Q245 164 256 91Z" fill="url(#b)"/><ellipse cx="150" cy="91" rx="106" ry="43" fill="#ffdf9c"/><ellipse cx="150" cy="90" rx="94" ry="34" fill="#b46932"/>
+ <g fill="#ef9d39"><ellipse cx="95" cy="83" rx="24" ry="12" transform="rotate(-24 95 83)"/><ellipse cx="159" cy="73" rx="29" ry="12" transform="rotate(15 159 73)"/><ellipse cx="200" cy="96" rx="27" ry="13" transform="rotate(-18 200 96)"/></g>
+ <g fill="#f5d783"><path d="m105 96 17-13 20 12-12 17z"/><path d="m148 94 16-15 20 12-13 18z"/><path d="m76 93 12-8 13 10-11 12z"/><path d="m185 76 13-8 18 11-13 12z"/></g>
+ <g fill="#77a846"><ellipse cx="115" cy="71" rx="13" ry="5" transform="rotate(25 115 71)"/><ellipse cx="145" cy="112" rx="18" ry="5" transform="rotate(-15 145 112)"/><ellipse cx="223" cy="85" rx="12" ry="5" transform="rotate(35 223 85)"/><ellipse cx="165" cy="66" rx="12" ry="4"/></g>
+ <g fill="none" stroke="#d9ecb4" stroke-width="3" stroke-linecap="round" opacity=".8"><path d="M104 49q-12-11 0-23t0-19"/><path d="M151 39q-12-10 0-22t0-15"/><path d="M196 47q-10-10 0-20t0-15"/></g>
+ <path d="M76 126q67 30 150 0" stroke="#be843e" stroke-width="2" fill="none" opacity=".6"/></svg></section>
+ <section class="discovery" aria-labelledby="discoverTitle">
+  <div class="discover-heading"><div><div class="eyebrow dark">TWIGGY DISCOVERY</div><h2 id="discoverTitle">Find your next favorite</h2></div><span id="discoverCity" class="muted"></span></div>
+  <div class="discover-search"><span aria-hidden="true">⌕</span><input id="discoverSearch" type="search" placeholder="Search for a dish, cuisine or restaurant" aria-label="Search dishes, cuisines or restaurants"><button class="primary" id="searchGo">Search</button></div>
+  <div class="discover-toolbar"><div class="discover-tabs"><button class="selected" data-mode="dishes">Top dishes</button><button data-mode="restaurants">Restaurants</button></div><label class="sort-label">Sort <select id="discoverSort"><option value="rating">Highest rated</option><option value="price">Lowest price</option><option value="eta">Fastest delivery</option></select></label></div>
+  <div id="discoverGrid" class="discover-grid" aria-live="polite">Loading your food picks…</div>
+  <button id="moreDiscover" class="secondary" hidden>Show more</button>
+ </section>
+ <div class="workspace"><section class="chat-card"><div class="section-head"><div class="genie-icon">✦</div><div><h2>Genie chat</h2><span class="sub"><i></i> Ready to help</span></div></div>
+ <div id="messages" class="messages" aria-live="polite"><div class="message assistant"><span class="mini">✦</span><div class="bubble"><b>Hi, I’m Genie!</b><p>I can find a meal that fits your taste, budget and dietary needs. Tell me what you’d like, and I’ll prepare a cart for your approval.</p></div></div></div>
+ <div id="suggestions" class="suggestions"><button>🌶 Spicy vegetarian under ₹350</button><button>🥣 Find a Jain lunch</button><button>🍚 Chicken biryani for two</button></div>
+ <form id="chatForm" class="composer"><input id="message" placeholder="Ask Genie for a meal…" autocomplete="off" maxlength="2000" required><button class="send" aria-label="Send message">➜</button></form><div class="hint">Genie will always ask before placing an order.</div>
+ </section>
+ <aside class="cart-card"><div class="cart-head"><div><div class="eyebrow dark">YOUR ORDER</div><h2>Live cart</h2></div><div class="cart-icon">▤</div></div><div id="cart"></div></aside></div>
+ <footer>Twiggy Genie <span>·</span> Food ordering workspace <span>·</span> <button id="photoCredits" class="credit-button">Photo credits</button></footer>
+</main>
+<dialog id="modal"><div class="modal-head"><h2 id="modalTitle"></h2><button id="closeModal" aria-label="Close">×</button></div><div id="modalBody"></div></dialog>
+<div id="toast" role="status"></div><script src="/food-photos.js"></script><script type="module" src="/app.js"></script></body></html>
