@@ -27,7 +27,7 @@ Create an account from the profile menu (Sign in or create account) with any ema
 - Claude (Anthropic) reviewed the repository against the brief.
 - Claude wrote fixes for dessert search, excluded foods, confirmation replies, injected descriptions, the second confirmation above ₹2,000, ETA and four eval cases, with `test.js`.
 - Claude wrote `llm.js`, `test-llm.js`, these README and architecture sections.
-- Add here: - Claude Sonnet 5.6 edited and tested the code locally (Node test scripts and the official MCP client library and what I changed or checked myself.
+- Add here: Claude Sonnet 5.6 edited and tested the code locally (Node test scripts and the official MCP client library and what I changed or checked myself.
 
 ## Food photos
 
