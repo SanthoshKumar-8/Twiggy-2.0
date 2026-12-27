@@ -1,5 +1,34 @@
 # Twiggy Genie
 
+**Live app:** https://twiggy-the-freedom-to-feast.onrender.com
+**MCP endpoint:** https://twiggy-the-freedom-to-feast.onrender.com/mcp
+
+Hosted on a free instance: the first request may take about a minute, and accounts and orders reset on restart.
+
+## Test login
+
+Create an account from the profile menu (Sign in or create account) with any email and a password of at least 8 characters. For MCP, use `POST /api/eval/token` as described under MCP connection.
+
+## Feature status
+
+| Feature | Status |
+| --- | --- |
+| Sign up, login, profile, per-user carts and orders | Built |
+| Commerce API, ETA, order simulator, closed-restaurant rule | Built |
+| MCP server with 8 tools | Built; checked with the official MCP client library locally |
+| Genie with hosted model and keyword fallback | Built; model path tested with a mock server |
+| Guardrails: allergens, diet, budget, above ₹2,000, injections | Built |
+| Evals on 40 intents | Built for the keyword agent |
+| Tool-call trace, order memory, live tracking | Built |
+| Voice, Hinglish, group orders, time-of-day suggestions | Built; test on the live site |
+
+## AI usage log
+
+- Claude (Anthropic) reviewed the repository against the brief.
+- Claude wrote fixes for dessert search, excluded foods, confirmation replies, injected descriptions, the second confirmation above ₹2,000, ETA and four eval cases, with `test.js`.
+- Claude wrote `llm.js`, `test-llm.js`, these README and architecture sections.
+- Add here: any other AI tool used for the first version, and what I changed or checked myself.
+
 ## Food photos
 
 Discovery cards match dish names to locally stored Wikimedia Commons photos in `public/food/`. The mapping and attribution are in `public/food-photos.js`. The website also provides a Photo credits dialog. Photos are representative of the dish and may differ from a restaurant's serving. Dishes without a matching photo display a placeholder.

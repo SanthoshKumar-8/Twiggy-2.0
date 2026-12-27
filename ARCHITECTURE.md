@@ -2,6 +2,44 @@
 
 The Node HTTP process serves the web interface, commerce routes and a stateless Streamable HTTP MCP endpoint at `/mcp`. The database is SQLite using Node's built-in SQLite module. The application seeds its catalogue directly from the supplied JSON files and retains their IDs.
 
+## Diagram
+
+```mermaid
+flowchart LR
+  W[Web app] --> S[server.js]
+  M[MCP client] -->|/mcp, bearer token| S
+  S --> G[Genie: llm.js, agent.js fallback]
+  S --> T[tools.js]
+  G --> T
+  G -.-> L[Gemini or Groq]
+  T --> C[commerce.js: guardrails]
+  C --> D[(SQLite)]
+  C --> J[JSON catalogue]
+```
+
+## Data model
+
+| Table | Holds |
+| --- | --- |
+| `users` | id, email, password hash, profile |
+| `sessions` | token hash, user id, expiry |
+| `carts` | one cart per user with a revision number |
+| `previews` | confirmation id, user, cart revision, expiry |
+| `second_confirmations` | preview ids issued for totals above ₹2,000 |
+| `orders` | user, cart snapshot, created time, cancelled flag |
+| `chats` | conversation state per user |
+| `group_orders` | owner, restaurant, shared items |
+
+Restaurants and dishes are read from the JSON files into memory.
+
+## Trade-offs
+
+- SQLite needs no setup but ties the app to one instance, and free hosting loses the data on restart. Postgres is the next step.
+- Genie calls the same functions as the MCP tools directly, not over HTTP. This is simpler and faster.
+- The model cannot place orders. This limits flexibility in exchange for safety.
+- An outside MCP client is trusted to ask its user before placing; the server can only require a valid preview.
+- The keyword fallback works without a key but understands less.
+
 ## Shared operations
 
 Both the browser agent and MCP call the operations in `tools.js`. These use the same commerce functions for eligibility, cart updates and ordering. User profiles, sessions, carts, previews, orders and chat state are persisted in SQLite. Each operation receives the authenticated user ID from the server.
